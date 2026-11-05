@@ -11,6 +11,7 @@ import HelpAssist from './components/HelpAssist.jsx'
 import { ToastContainer } from 'react-toastify'
 import HomeCarDetails from './pages/HomeCarDetails.jsx'
 import CarBooking from './pages/CarBooking.jsx'
+import Bookings from './pages/Bookings.jsx'
 
 const App = () => {
   return (
@@ -27,6 +28,7 @@ const App = () => {
           <Route path="/contact" element={<ContactUs />} />
           <Route path="/login" element={<LogIn />} />
           <Route path="/booking/:id" element={<CarBooking/>} />
+          <Route path="/bookings" element={<Bookings/>} />
         </Routes>
       </div>
       <Footer />

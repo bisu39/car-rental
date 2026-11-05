@@ -107,4 +107,21 @@ const carBooking = async (req, res) => {
     }
 
 }
-export { getCarsdata, getCardetails, registerUser, loginUser, carBooking }
+//@desc get bookings
+//@route get /user/bookings
+//@access private
+const getBookings = async (req, res) => {
+    const userId = req.userId
+    try {
+        const bookingData = await booking.find({ userId }).populate('selectCar', 'brand model pricePerDay')
+        if (bookingData.length < 1) {
+            res.status(404);
+            throw new appError("No booking found", 404);
+        } else {
+            return res.json({ success: true, bookingData })
+        }
+    } catch (error) {
+        throw new appError(error.message, 500)
+    }
+}
+export { getCarsdata, getCardetails, registerUser, loginUser, carBooking, getBookings }
