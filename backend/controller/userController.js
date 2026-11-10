@@ -93,6 +93,7 @@ const carBooking = async (req, res) => {
     const { selectCar, rentalLocation, returnLocation, rentalDate, returnDate } = req.body
     const userId = req.userId
     if (!userId) {
+        
         throw new appError('Not logged in', 400)
     }
     if (!selectCar || !rentalLocation || !returnLocation || !rentalDate || !returnDate) {
