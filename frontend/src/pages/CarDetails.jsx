@@ -17,7 +17,7 @@ const CarDetails = () => {
     useEffect(() => { getCarDetails(id); }, [id])
     return (
         <div>
-            {/* {carDetails.map((item, index) => (
+            {carDetails.map((item, index) => (
                 <div key={index} className='flex justify-between items-center lg:flex-row flex-col gap-5'>
                     <div className='car-pic lg:w-[45%] w-full flex gap-y-2 flex-col items-center '>
                         <div className='self-start'>
@@ -89,7 +89,7 @@ const CarDetails = () => {
 
                     </div>
                 </div>
-            ))} */}
+            ))}
             <div className='my-15 w-full'>
                 <div className='flex  h-12 lg:h-fit w-full justify-between'>
                     <h2 className='text-[20px] lg:text-[50px] font-bold lg:w-[50%]'>Other Cars</h2>
